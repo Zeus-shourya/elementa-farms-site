@@ -1,0 +1,11 @@
+<form class="quick-card" data-quick action="{{root}}book/" aria-label="Quick booking">
+  <div class="qtabs" role="tablist">
+    <button type="button" class="on" data-type="stay">{{i:bed}} Stay</button>
+    <button type="button" data-type="dine">{{i:dish}} Dine</button>
+    <button type="button" data-type="celebrate">{{i:ring}} Celebrate</button>
+  </div>
+  <div class="qfield"><label for="q-venue" data-venue-label>Room</label><select id="q-venue" name="venue"></select></div>
+  <div class="qfield"><label for="q-date">Date</label><input id="q-date" name="date" type="date"></div>
+  <div class="qfield"><label for="q-guests">Guests</label><select id="q-guests" name="guests"></select></div>
+  <button class="btn btn-gold" type="submit">Check &amp; book {{i:arrow}}</button>
+</form>

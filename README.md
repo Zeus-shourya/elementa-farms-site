@@ -1,0 +1,43 @@
+# Elementa Farms – website (by Navera Marketing)
+
+New site for Elementa Farms, Murthal Road, Sonipat (luxury stay, restaurant, café, Hypnosis Club, banquets).
+Replaces/extends the content of https://elementafarms.com/ with a brighter design, motion and an online booking system.
+
+## Pages (docs/ = the built site)
+Home · Stay · Dining (restaurant, café, PDR 1–3, Hypnosis Club) · Celebrations (Hall 1, Hall 2, lawn, rooftops,
+occasions, planning steps) · Experiences (11 spaces) · Gallery (filters, lightbox, reels) · About · Contact (enquiry
+form) · Book (booking wizard) · 404.
+
+## Booking system (js/booking.js)
+Stay / Dine / Café / Celebrate → calendar (range for stays, single date otherwise), time slots (club has late
+slots), guests, details with validation → review ticket with a request ID → "Send on WhatsApp" (pre-filled message to
++91 91387 40110) or email (sales@elementafarms.com). No backend: the team confirms on WhatsApp. Links can prefill it:
+`book/?type=stay|dine|cafe|celebrate&venue=suite|sage|restaurant|pdr|club|hall1|hall2|lawn|rooftop&date=YYYY-MM-DD&guests=N`.
+The quick booking bar on Home/Stay builds these links.
+
+## Build & preview
+```
+py -P tools/images.py   # photos -> docs/img (2 sizes) + reel clips -> docs/video + og.jpg
+py -P tools/build.py    # src/ -> docs/ (partials, icons, tokens, sitemap, link audit)
+```
+Preview: launch.json entry `elementa-farms-site` (serve.ps1, port 4481).
+Source: `src/pages/*.html` (JSON header comment = title/description/nav/og), `src/partials/` (header, footer, quick
+booking bar, icon sprite), `src/css/site.css`, `src/js/site.js` (motion), `src/js/booking.js`.
+Tokens: `{{root}} {{i:icon}} {{img:name}} {{src:name}} {{quick}} {{year}}`; image names/alt text live in tools/images.py.
+
+## Photos
+- `src-photos/site/` – from the current elementafarms.com (property renders; "DA Designs" watermark cropped off)
+- `src-photos/insta/` + `../elementa-farms-proposal/insta/` – Instagram posts and sharpest reel frames
+- Their site's dining/lawn/resort images were stock "illustrative" pictures, so they are NOT used.
+- No real photos yet of the pool, rooftops, Hypnosis Club, PDRs or kitchen: those spaces use illustrated cards
+  until photos arrive (add them to images.py and swap the cards).
+
+## Still needed from the client
+Room categories/tariffs/amenities, menus and timings, hall capacities, real photos of pool/rooftops/club/PDRs,
+final opening date. Their Google Maps listing ("Elementa farms", Murthal Rd, opposite CNG pump) has no phone
+or website yet.
+
+## Motion notes
+Reveals use IntersectionObserver. "clip" reveals are triggered by their PARENT (Chrome never reports an element
+fully hidden by its own clip-path as intersecting). Parallax images are centred with ±7% slack. Everything is
+disabled under prefers-reduced-motion (the Claude browser pane has reduced motion ON, so test motion in Chrome).

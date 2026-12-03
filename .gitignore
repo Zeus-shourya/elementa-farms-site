@@ -1,0 +1,5 @@
+# raw downloads (processed copies live in docs/img); local screenshots; python cache
+src-photos/
+screenshots/
+__pycache__/
+*.pyc
