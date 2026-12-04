@@ -229,7 +229,6 @@
     go(1); summary();
   });
   function confetti(box) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const colors = ['#BC8C43', '#D8B26D', '#4E7F33', '#7BAA58', '#E9A6A0', '#F4E5C6'];
     for (let i = 0; i < 70; i++) {
       const c = document.createElement('i'); c.className = 'confetti';

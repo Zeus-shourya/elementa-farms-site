@@ -473,11 +473,11 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
   .lightbox .lb-prev, .lightbox .lb-next { top: auto; bottom: 26px; }
   .sec-head .h2 br { display: none; }
 }
+/* Devices with animations turned off (e.g. Windows "Animation effects" off) still get the site's motion:
+   reveals, headline words, slideshow, leaves and page fades. Only scroll parallax and 3D card tilt, the effects
+   most likely to cause motion sickness, are left out there (see site.js). */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-  .js [data-reveal] { opacity: 1; transform: none; clip-path: none; }
-  .split .w > span { transform: none; }
-  .leaves { display: none; }
+  [data-parallax] { transform: none !important; }
 }
 
 /* page transitions */

@@ -3,7 +3,8 @@
   const doc = document.documentElement;
   doc.classList.remove('no-js');
   doc.classList.add('js');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Devices with animations turned off still get the motion; only parallax and 3D tilt are skipped there.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const store = {
@@ -61,7 +62,7 @@
 
   /* ---------- reveal on view ---------- */
   const revealEls = $$('[data-reveal], .split, .draw, .steps, [data-count]');
-  if ('IntersectionObserver' in window && !reduce) {
+  if ('IntersectionObserver' in window) {
     // Chrome treats an element fully hidden by its own clip-path as not intersecting,
     // so "clip" reveals are triggered by watching their parent instead.
     const targets = new Map();
@@ -87,7 +88,7 @@
   /* ---------- parallax ---------- */
   const px = $$('[data-parallax]');
   function parallax() {
-    if (reduce) return;
+    if (calm) return;
     const vh = innerHeight;
     px.forEach(el => {
       const box = el.parentElement, r = box.getBoundingClientRect();
@@ -111,12 +112,11 @@
       if (user) { clearInterval(timer); timer = setInterval(() => go(i + 1), 5200); }
     };
     figs[0].classList.add('on'); btns[0].classList.add('on');
-    if (!reduce) timer = setInterval(() => go(i + 1), 5200);
+    timer = setInterval(() => go(i + 1), 5200);
   });
 
   /* ---------- falling leaves ---------- */
   $$('.leaves').forEach(box => {
-    if (reduce) return;
     for (let k = 0; k < 9; k++) {
       const s = document.createElement('span');
       s.innerHTML = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15Z" opacity=".85"/></svg>';
@@ -129,8 +129,8 @@
   });
 
   /* ---------- tilt + magnetic (pointer devices) ---------- */
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
-    $$('[data-tilt]').forEach(el => {
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    if (!calm) $$('[data-tilt]').forEach(el => {
       el.addEventListener('mousemove', e => {
         const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
         el.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
@@ -243,7 +243,7 @@
   }));
 
   /* ---------- page fade-out on internal navigation ---------- */
-  if (!reduce) $$('a[href]').forEach(a => {
+  $$('a[href]').forEach(a => {
     const href = a.getAttribute('href');
     if (!href || href.startsWith('#') || a.target || /^(https?:|mailto:|tel:)/.test(href)) return;
     a.addEventListener('click', e => {
