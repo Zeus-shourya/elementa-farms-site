@@ -206,8 +206,8 @@
     const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
     if (date) { date.min = today.toISOString().slice(0, 10); }
     const opts = {
-      stay: [['suite', 'Signature Suite'], ['sage', 'Sage Room'], ['any', 'Help me choose']],
-      dine: [['restaurant', 'Restaurant'], ['cafe', 'Café'], ['club', 'Hypnosis Club'], ['pdr', 'Private Dining Room']],
+      stay: [['superdeluxe', 'Super Deluxe Room'], ['deluxe', 'Deluxe Room'], ['any', 'Help me choose']],
+      dine: [['restaurant', 'Restaurant'], ['pdr', 'Private Dining Room'], ['club', 'Hypnosis Club']],
       celebrate: [['hall1', 'Banquet Hall 1'], ['hall2', 'Banquet Hall 2'], ['lawn', 'Lawn & outdoor'], ['rooftop', 'Rooftop'], ['unsure', 'Not sure yet']],
     };
     const gopts = { stay: [1, 2, 3, 4, 5, 6], dine: [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20], celebrate: [25, 50, 100, 200, 300, 500, 800, 1000] };

@@ -1,4 +1,4 @@
-<!--page {"title": "Book a Stay, Table or Celebration | Elementa Farms, Sonipat", "desc": "Book Elementa Farms online: rooms, restaurant and café tables, Hypnosis Club, banquet halls, lawn and rooftops. Choose, pick a date and get confirmation on WhatsApp.", "nav": "book", "og": "og", "booking": true} -->
+<!--page {"title": "Book a Stay, Table or Celebration | Elementa Farms, Sonipat", "desc": "Book Elementa Farms online: Super Deluxe and Deluxe rooms, Dine In tables, private dining, Hypnosis Club, banquet halls, lawn and rooftops. Choose, pick a date and get confirmation on WhatsApp.", "nav": "book", "og": "og", "booking": true} -->
 <section class="phero bk-hero">
   <div class="g1"></div><div class="g2"></div>
   <div class="wrap" style="grid-template-columns:1fr">
@@ -6,8 +6,9 @@
       <div class="crumbs" data-reveal="up"><a href="{{root}}">Home</a> / Book</div>
       <span class="kicker" data-reveal="up">{{i:cal}} Book in a minute</span>
       <h1 class="h1" data-split>Book your <em>visit</em></h1>
-      <p class="lead" data-reveal="up" style="margin-inline:auto">Rooms, tables, the café or your celebration: choose what you'd like, pick a date and our team confirms on WhatsApp.</p>
+      <p class="lead" data-reveal="up" style="margin-inline:auto">Rooms, Dine In tables or your celebration: choose what you'd like, pick a date and our team confirms on WhatsApp.</p>
       <div class="chips" style="justify-content:center" data-stagger="up"><span class="chip">{{i:wa}} Confirmation on WhatsApp</span><span class="chip">{{i:shield}} No payment to request</span><span class="chip">{{i:clock}} Takes about a minute</span></div>
+      <p class="bk-call" data-reveal="up">For bookings, call or WhatsApp <a href="tel:+919138740110">+91 91387 40110</a></p>
     </div>
   </div>
 </section>
@@ -22,14 +23,12 @@
       <div class="bstep on" data-step="1">
         <h2 class="h3">What would you like to book?</h2>
         <div class="tiles" role="radiogroup" aria-label="Booking type">
-          <button type="button" class="tile" data-type="stay" role="radio"><span class="tm">{{img:suite}}</span><b>{{i:bed}} Stay</b><small>Rooms &amp; suites</small></button>
-          <button type="button" class="tile" data-type="dine" role="radio"><span class="tm">{{img:food}}</span><b>{{i:dish}} Dine</b><small>Restaurant, PDR, club</small></button>
-          <button type="button" class="tile" data-type="cafe" role="radio"><span class="tm">{{img:cafe-night}}</span><b>{{i:cup}} Café</b><small>Booking open</small></button>
+          <button type="button" class="tile" data-type="stay" role="radio"><span class="tm">{{img:suite}}</span><b>{{i:bed}} Stay</b><small>Super Deluxe &amp; Deluxe rooms</small></button>
+          <button type="button" class="tile" data-type="dine" role="radio"><span class="tm">{{img:food}}</span><b>{{i:dish}} Dine In</b><small>Restaurant, private dining, club</small></button>
           <button type="button" class="tile" data-type="celebrate" role="radio"><span class="tm">{{img:hall-gold}}</span><b>{{i:ring}} Celebrate</b><small>Weddings &amp; events</small></button>
         </div>
-        <div class="sub" data-for="stay"><p class="lbl">Room preference</p><div class="opts" data-name="venue"><button type="button" data-v="suite">Signature Suite</button><button type="button" data-v="sage">Sage Room</button><button type="button" data-v="any">Help me choose</button></div></div>
-        <div class="sub" data-for="dine"><p class="lbl">Where would you like to dine?</p><div class="opts" data-name="venue"><button type="button" data-v="restaurant">Restaurant</button><button type="button" data-v="pdr">Private Dining Room</button><button type="button" data-v="club">Hypnosis Club</button></div></div>
-        <div class="sub" data-for="cafe"><div class="note">{{i:sun}}<span>Café bookings are open: outdoor seating under the arches, perfect for friends, family and small celebrations.</span></div></div>
+        <div class="sub" data-for="stay"><p class="lbl">Room preference</p><div class="opts" data-name="venue"><button type="button" data-v="superdeluxe">Super Deluxe Room</button><button type="button" data-v="deluxe">Deluxe Room</button><button type="button" data-v="any">Help me choose</button></div></div>
+        <div class="sub" data-for="dine"><div class="note dine-note">{{i:dish}}<span><b>Dine In at Elementa Farms.</b> One menu, 360 dishes, veg and non-veg: tea, coffee, shakes and mocktails; soups, salads and chaats; sandwiches, burgers, pizzas, pasta and waffles; South Indian favourites and eggs; rolls, momos, Chinese starters, noodles and sizzlers; tandoori kebabs, North Indian curries, dals, biryanis and fresh breads; and Indian sweets, ice creams and pastries. Sit in the restaurant or out on the open-air terrace, take one of three private dining rooms for family and business dinners, or stay late at the Hypnosis Club.</span></div><p class="lbl">Where would you like to dine?</p><div class="opts" data-name="venue"><button type="button" data-v="restaurant">Restaurant</button><button type="button" data-v="pdr">Private Dining Room</button><button type="button" data-v="club">Hypnosis Club</button></div></div>
         <div class="sub" data-for="celebrate">
           <p class="lbl">Occasion</p><div class="opts" data-name="occasion"><button type="button" data-v="Wedding">Wedding</button><button type="button" data-v="Engagement / Roka">Engagement / Roka</button><button type="button" data-v="Reception">Reception</button><button type="button" data-v="Mehndi / Sangeet">Mehndi / Sangeet</button><button type="button" data-v="Birthday">Birthday</button><button type="button" data-v="Anniversary">Anniversary</button><button type="button" data-v="Corporate event">Corporate event</button><button type="button" data-v="Other">Other</button></div>
           <p class="lbl">Venue</p><div class="opts" data-name="venue"><button type="button" data-v="hall1">Banquet Hall 1</button><button type="button" data-v="hall2">Banquet Hall 2</button><button type="button" data-v="lawn">Lawn</button><button type="button" data-v="rooftop">Rooftop</button><button type="button" data-v="pdr">Private dining</button><button type="button" data-v="unsure">Not sure yet</button></div>
@@ -46,7 +45,7 @@
             <p class="cal-hint" data-cal-hint></p>
           </div>
           <div class="when-side">
-            <div data-only="dine cafe"><p class="lbl">Time</p><div class="opts slots" data-name="time"></div></div>
+            <div data-only="dine"><p class="lbl">Time</p><div class="opts slots" data-name="time"></div></div>
             <div data-only="celebrate"><p class="lbl">Session</p><div class="opts" data-name="session"><button type="button" data-v="Morning">Morning</button><button type="button" data-v="Lunch">Lunch</button><button type="button" data-v="Evening">Evening</button><button type="button" data-v="Full day">Full day</button></div></div>
             <div data-only="stay">
               <p class="lbl">Guests &amp; rooms</p>
@@ -54,7 +53,7 @@
               <div class="stepper-row"><span>Children</span><div class="qty" data-q="children"><button type="button" data-d="-1" aria-label="Fewer children">{{i:minus}}</button><output>0</output><button type="button" data-d="1" aria-label="More children">{{i:plus}}</button></div></div>
               <div class="stepper-row"><span>Rooms</span><div class="qty" data-q="rooms"><button type="button" data-d="-1" aria-label="Fewer rooms">{{i:minus}}</button><output>1</output><button type="button" data-d="1" aria-label="More rooms">{{i:plus}}</button></div></div>
             </div>
-            <div data-only="dine cafe">
+            <div data-only="dine">
               <p class="lbl">Guests</p>
               <div class="stepper-row"><span>People</span><div class="qty" data-q="people"><button type="button" data-d="-1" aria-label="Fewer people">{{i:minus}}</button><output>2</output><button type="button" data-d="1" aria-label="More people">{{i:plus}}</button></div></div>
             </div>
@@ -114,7 +113,7 @@
       </div>
       <div class="side-help">
         <b>Need help choosing?</b>
-        <p>Talk to our team, we're happy to help.</p>
+        <p>For bookings, call or WhatsApp <b>+91 91387 40110</b>. Our team is happy to help.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn btn-leaf btn-sm" href="https://wa.me/919138740110" target="_blank" rel="noopener">{{i:wa}} WhatsApp</a><a class="btn btn-line btn-sm" href="tel:+919138740110">{{i:call}} Call</a></div>
       </div>
     </aside>

@@ -216,7 +216,7 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
 .card p { color: var(--muted); font-size: 15.5px; margin-bottom: 16px; }
 .card .num { position: absolute; right: 20px; top: 14px; font-family: var(--serif); font-size: 15px; color: #fff; z-index: 2; text-shadow: 0 2px 10px rgba(0,0,0,.4); }
 
-/* ---------- feature panel (café) ---------- */
+/* ---------- feature panel (Dine In) ---------- */
 .feature { position: relative; border-radius: 40px; overflow: hidden; min-height: 620px; display: flex; align-items: flex-end; color: #fff; isolation: isolate; }
 .feature .bgimg { position: absolute; inset: -12% 0; z-index: -2; }
 .feature .bgimg img { width: 100%; height: 100%; object-fit: cover; }
@@ -512,7 +512,10 @@ body.leaving { opacity: 0; transition: opacity .22s ease; }
 .bstep.on { display: block; animation: stepin .6s var(--ease) both; }
 @keyframes stepin { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
 .bstep h2 { margin-bottom: 20px; }
-.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.dine-note { margin: 0 0 18px; }
+.bk-call { margin: 18px 0 0; font-size: 15px; color: var(--text); }
+.bk-call a { font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .tile { position: relative; border: 1.5px solid var(--line); background: #fff; border-radius: 22px; padding: 8px 8px 14px; text-align: left; transition: transform .45s var(--ease), border-color .3s, box-shadow .45s; }
 .tile:hover { transform: translateY(-4px); box-shadow: var(--shadow-sm); }
 .tile .tm { display: block; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; margin-bottom: 12px; }
@@ -604,6 +607,8 @@ body.leaving { opacity: 0; transition: opacity .22s ease; }
 @media (max-width: 1100px) { .booking { grid-template-columns: 1fr; } .bk-side { position: static; order: -1; } .side-img { display: none; } }
 @media (max-width: 760px) {
   .tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tiles .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .tiles .tile:last-child:nth-child(odd) .tm { aspect-ratio: 16 / 7; }
   .when { grid-template-columns: 1fr; }
   .stepper li span { display: none; } .stepper li { justify-content: center; }
   .bk-card { border-radius: 26px; min-height: 0; }

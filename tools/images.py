@@ -34,12 +34,12 @@ PHOTOS = {
     "staircase": (SITE / "reception-staircase-pgNAMn2z.jpg", (0, 50, 1280, 657), "Reception staircase and lounge"),
     "lounge": (SITE / "lounge-green-sofa-DOSdXdXu.jpg", None, "Lounge with curved sage sofa"),
     "lounge-aerial": (SITE / "lounge-aerial-BOmK_Fnb.jpg", None, "The lounge seen from above"),
-    "suite": (SITE / "bedroom-suite-Drho_FUV.jpg", None, "Signature bedroom suite"),
-    "sage-room": (SITE / "bedroom-sage-ya4LvVNI.jpg", None, "Sage bedroom"),
+    "suite": (SITE / "bedroom-suite-Drho_FUV.jpg", None, "Super Deluxe Room"),
+    "sage-room": (SITE / "bedroom-sage-ya4LvVNI.jpg", None, "Deluxe Room"),
     "hall-gold": (SITE / "banquet-hall-gold-BXw4H0il.jpg", None, "Banquet Hall 1, gold setting"),
     "hall-ivory": (SITE / "banquet-hall-white-D987HE0L.jpg", None, "Banquet Hall 2, ivory setting"),
     # Instagram photos and reel stills
-    "cafe-night": (NEW / "p_openskies.webp", (0, 660, 1440, 1215), "The café terrace and arched facade at night"),
+    "night-terrace": (NEW / "p_openskies.webp", (0, 660, 1440, 1215), "Open-air dining terrace and arched facade at night"),
     "terrace": (hq("r2_reception_03"), (0, 1040, 1080, 1920), "Evening dining on the terrace"),
     "fountain": (hq("r4_tunnel_06"), (0, 640, 1080, 1920), "Lit fountains in the garden at night"),
     "garden": (FR / "r4_tunnel_07.jpg", (0, 900, 1080, 1920), "Garden path at night"),
@@ -50,9 +50,9 @@ PHOTOS = {
     "event": (hq("r6_banquet_07"), (0, 380, 1080, 1640), "Guests celebrating in the banquet hall"),
     "telephone": (hq("r9_phone_01"), (0, 700, 1080, 1920), "Vintage telephone at the reception"),
     # Instagram posts (shown as posts, text included)
-    "post-cafe": (NEW / "p_openskies.webp", None, "Instagram post: Café booking open"),
     "post-banquets": (PROP / "p1_banquets_hd.webp", None, "Instagram post: Banquets booking open for December, January, February"),
-    "post-highlights": (PROP / "p7_hd.webp", None, "Instagram post: Elementa Farms key highlights"),
+    "post-reception": (PROP / "r2.jpg", None, "Instagram reel: the reception at Elementa Farms"),
+    "post-event": (PROP / "r6.jpg", None, "Instagram reel: a celebration in the banquet hall"),
 }
 
 REELS = {  # name: (reel file, start s, length s)

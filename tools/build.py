@@ -54,7 +54,7 @@ JSONLD = {
     "@context": "https://schema.org",
     "@type": ["Resort", "EventVenue", "Restaurant"],
     "name": "Elementa Farms",
-    "description": "Luxury stay, restaurant, café, club and banquets for weddings and celebrations on Murthal Road, Sonipat.",
+    "description": "Luxury stay, restaurant, Hypnosis Club and banquets for weddings and celebrations on Murthal Road, Sonipat.",
     "url": SITE_URL,
     "telephone": "+91-9138740110",
     "email": "sales@elementafarms.com",

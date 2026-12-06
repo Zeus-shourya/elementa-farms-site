@@ -8,17 +8,17 @@
   const WA = '919138740110', MAIL = 'sales@elementafarms.com';
   const store = (window.EF && window.EF.store) || { get: () => null, set: () => {} };
 
-  const TYPE = { stay: 'Room stay', dine: 'Table reservation', cafe: 'Café table', celebrate: 'Celebration / event' };
-  const ICON = { stay: '🛏', dine: '🍽', cafe: '☕', celebrate: '💍' };
+  const TYPE = { stay: 'Room stay', dine: 'Dine In table', celebrate: 'Celebration / event' };
+  const ICON = { stay: '🛏', dine: '🍽', celebrate: '💍' };
   const VENUE = {
-    suite: 'Signature Suite', sage: 'Sage Room', any: 'Any room (help me choose)',
-    restaurant: 'Restaurant', pdr: 'Private Dining Room', club: 'Hypnosis Club', cafe: 'Café',
+    superdeluxe: 'Super Deluxe Room', deluxe: 'Deluxe Room', any: 'Any room (help me choose)',
+    restaurant: 'Restaurant', pdr: 'Private Dining Room', club: 'Hypnosis Club',
     hall1: 'Banquet Hall 1', hall2: 'Banquet Hall 2', lawn: 'Lawn & outdoor', rooftop: 'Rooftop',
     celebration: 'Celebration space', unsure: 'Not sure yet',
   };
-  const VALID = { stay: ['suite', 'sage', 'any'], dine: ['restaurant', 'pdr', 'club'], cafe: ['cafe'], celebrate: ['hall1', 'hall2', 'lawn', 'rooftop', 'pdr', 'celebration', 'unsure'] };
-  const DEF_VENUE = { stay: 'any', dine: 'restaurant', cafe: 'cafe', celebrate: 'unsure' };
-  const IMG = { stay: 'suite', dine: 'food', cafe: 'cafe-night', celebrate: 'hall-gold', sage: 'sage-room', hall2: 'hall-ivory', lawn: 'fountain', restaurant: 'terrace' };
+  const VALID = { stay: ['superdeluxe', 'deluxe', 'any'], dine: ['restaurant', 'pdr', 'club'], celebrate: ['hall1', 'hall2', 'lawn', 'rooftop', 'pdr', 'celebration', 'unsure'] };
+  const DEF_VENUE = { stay: 'any', dine: 'restaurant', celebrate: 'unsure' };
+  const IMG = { stay: 'suite', dine: 'food', celebrate: 'hall-gold', superdeluxe: 'suite', deluxe: 'sage-room', hall2: 'hall-ivory', lawn: 'fountain', restaurant: 'terrace' };
   const SLOTS = {
     day: ['12:30 PM', '1:30 PM', '2:30 PM', '4:00 PM', '6:00 PM', '7:00 PM', '8:00 PM', '9:00 PM', '10:00 PM'],
     club: ['8:00 PM', '9:00 PM', '10:00 PM', '11:00 PM'],
@@ -143,7 +143,7 @@
     if (n === 2) {
       if (!S.date) { err(2, S.type === 'stay' ? 'Please choose your check-in date.' : 'Please choose a date.'); return false; }
       if (S.type === 'stay' && !S.end) { S.end = new Date(S.date.getTime() + 864e5); renderCal(); }
-      if ((S.type === 'dine' || S.type === 'cafe') && !S.time) { err(2, 'Please choose a time.'); return false; }
+      if (S.type === 'dine' && !S.time) { err(2, 'Please choose a time.'); return false; }
     }
     if (n === 3) {
       Object.entries(F).forEach(([k, el]) => { S[k] = el.value.trim(); });
@@ -177,7 +177,7 @@
     if (!S.type) return L;
     L.push(['Booking', `${ICON[S.type]} ${TYPE[S.type]}`]);
     if (S.type === 'celebrate' && S.occasion) L.push(['Occasion', S.occasion]);
-    if (S.venue && S.type !== 'cafe') L.push([S.type === 'stay' ? 'Room' : 'Venue', VENUE[S.venue]]);
+    if (S.venue) L.push([S.type === 'stay' ? 'Room' : 'Venue', VENUE[S.venue]]);
     if (S.type === 'stay') {
       if (S.date) L.push(['Check-in', fmt(S.date)]);
       if (S.end) L.push(['Check-out', `${fmt(S.end)} (${nights()} night${nights() > 1 ? 's' : ''})`]);
@@ -242,7 +242,9 @@
   /* ---------- prefill from the URL (quick booking bar, page buttons) ---------- */
   const q = new URLSearchParams(location.search);
   let t = q.get('type'), v = q.get('venue');
-  if (t === 'dine' && v === 'cafe') t = 'cafe';
+  // older links: café (now Dine In) and the old room names
+  if (t === 'cafe' || v === 'cafe') { t = 'dine'; v = 'restaurant'; }
+  v = { suite: 'superdeluxe', sage: 'deluxe' }[v] || v;
   if (TYPE[t]) {
     setType(t);
     if (v && VALID[t].includes(v)) { S.venue = v; syncOpts(); buildSlots(); }
