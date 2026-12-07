@@ -19,8 +19,8 @@ DOCS = ROOT / "docs"
 SITE_URL = "https://elementafarms.com/"
 # Preview on GitHub Pages (https://zeus-shourya.github.io/elementa-farms-site/): keep it out of search engines and
 # point the 404 page at the sub-folder. For the real launch set PREVIEW = False and BASE = "/".
-PREVIEW = True
-BASE = "/elementa-farms-site/"
+PREVIEW = False
+BASE = "/"
 sys.path.insert(0, str(ROOT / "tools"))
 from images import PHOTOS  # noqa: E402  (alt text lives with the image list)
 
@@ -163,6 +163,8 @@ def main():
                                                        "display": "standalone", "background_color": "#FFFCF7", "theme_color": "#FFFCF7",
                                                        "icons": [{"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml"}]}), encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
+    if not PREVIEW:
+        (DOCS / "CNAME").write_text("elementafarms.com\n", encoding="utf-8")  # GitHub Pages custom domain
     ok = audit(written)
     print(f"built {len(written)} pages -> {DOCS}  ({'links OK' if ok else 'missing files above'})")
 

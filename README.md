@@ -4,10 +4,7 @@ New site for Elementa Farms, Murthal Road, Sonipat (Super Deluxe & Deluxe rooms,
 Replaces/extends the content of https://elementafarms.com/ with a brighter design, motion and an online booking system.
 
 ## Preview
-Live preview: https://zeus-shourya.github.io/elementa-farms-site/ (repo Zeus-shourya/elementa-farms-site, Pages from
-main:/docs, published 2026-12-04). The preview is `noindex` and robots.txt blocks crawlers (`PREVIEW = True` in
-tools/build.py). For the real launch on elementafarms.com set `PREVIEW = False` and `BASE = "/"`, rebuild, push.
-Update = edit src/ -> `py -P tools/build.py` -> commit -> push.
+Live: https://elementafarms.com/ (www redirects here; repo Zeus-shourya/elementa-farms-site, Pages from main:/docs, custom domain via docs/CNAME, launched 2026-12-07). PREVIEW = False and BASE = "/" in tools/build.py; the build writes docs/CNAME. To go back to a sub-folder preview set PREVIEW = True and BASE = "/elementa-farms-site/". Update = edit src/ -> `py -P tools/build.py` -> commit -> push.
 
 ## Pages (docs/ = the built site)
 Home · Stay (Super Deluxe Room, Deluxe Room) · Dining (restaurant, Dine In menu, PDR 1–3, Hypnosis Club) · Celebrations (Hall 1, Hall 2, lawn, rooftops,
