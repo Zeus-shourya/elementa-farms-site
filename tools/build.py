@@ -65,7 +65,8 @@ WEB = SITE_URL + "#website"
 # The Dine In menu lives in the QR-ordering app; the build copies it here so the site still builds on its own.
 MENU_SRC = ROOT.parent / "elementa-order" / "docs" / "data" / "menu.json"
 MENU_CACHE = SRC / "data" / "menu.json"
-GOOGLE_VERIFY = "google1cd4730f48108a61.html"  # Search Console HTML-file verification (same Google account as the other sites)
+GOOGLE_VERIFY = "google1cd4730f48108a61.html"
+INDEXNOW_KEY = "38fb36e1b57c4951803dbc56b53bf1e8"  # OpenSEO project key; lets Bing & co. recrawl on demand (IndexNow)  # Search Console HTML-file verification (same Google account as the other sites)
 
 AMENITIES = ["Swimming pool", "Rooftop 1 and Rooftop 2", "Hypnosis Club", "Banquet Hall 1", "Banquet Hall 2",
              "Lawn with lit fountains", "Private dining rooms (PDR 1, 2 and 3)", "Restaurant", "Reception and lounge", "24x7 shop"]
@@ -128,6 +129,9 @@ LLMS = f"""# Elementa Farms
 > Resort, restaurant and banquet venue on Murthal Road, Sonipat, Haryana. Rooms (Super Deluxe and Deluxe), a Dine In
 > restaurant with 360 veg and non-veg dishes, three private dining rooms, the Hypnosis Club, a swimming pool, two
 > rooftops, two banquet halls and a lawn for weddings and events.
+
+Despite the name, Elementa Farms is a hospitality venue (rooms, restaurant, events), not an agricultural farm or a
+farm-produce business.
 
 - Address: Murthal Road, opposite ASR CNG Filling Station, Rajiv Gandhi Colony, Sonipat, Haryana 131001, India
 - Bookings (call and WhatsApp): +91 91387 40110
@@ -320,6 +324,7 @@ def main():
                                       + "</urlset>\n", encoding="utf-8")
     (DOCS / GOOGLE_VERIFY).write_text(f"google-site-verification: {GOOGLE_VERIFY}", encoding="utf-8")
     (DOCS / "llms.txt").write_text(LLMS, encoding="utf-8")
+    (DOCS / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     robots = "User-agent: *\nDisallow: /\n" if PREVIEW else f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n"
     (DOCS / "robots.txt").write_text(robots, encoding="utf-8")
     (DOCS / "favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#FFFCF7"/>'
