@@ -11,6 +11,21 @@
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
   };
+  /* ---------- where the visitor came from: listing links carry ?utm_source=..., shown as "Found us on" in enquiries ---------- */
+  const SOURCES = { gbp: 'Google listing', google: 'Google', bing: 'Bing', venuelook: 'VenueLook', spalba: 'Spalba', wedmegood: 'WedMeGood',
+    weddingz: 'Weddingz', weddingwire: 'WeddingWire', cvent: 'Cvent', zomato: 'Zomato', swiggy: 'Swiggy Dineout', magicpin: 'magicpin',
+    eazydiner: 'EazyDiner', makemytrip: 'MakeMyTrip', booking: 'Booking.com', tripcom: 'Trip.com', expedia: 'Expedia', cleartrip: 'Cleartrip',
+    instagram: 'Instagram', facebook: 'Facebook' };
+  try {
+    const p = new URLSearchParams(location.search);
+    const s = (p.get('utm_source') || p.get('src') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24);
+    if (s && !sessionStorage.getItem('ef-src')) sessionStorage.setItem('ef-src', s);
+  } catch (e) { /* storage blocked */ }
+  window.EFsource = () => {
+    let s = '';
+    try { s = sessionStorage.getItem('ef-src') || ''; } catch (e) { /* storage blocked */ }
+    return s ? (SOURCES[s] || s) : '';
+  };
   window.EF = { store };
 
   /* ---------- header, progress, mobile bar ---------- */
@@ -236,7 +251,7 @@
     if (ph && ph.value && ph.value.replace(/\D/g, '').length < 10) { ph.closest('.field').classList.add('err'); ok = false; }
     if (!ok) return;
     const d = Object.fromEntries(new FormData(form));
-    const msg = `Hello Elementa Farms! I have an enquiry.\n\n• About: ${d.topic}\n• Name: ${d.name}\n• Phone: ${d.phone}` + (d.email ? `\n• Email: ${d.email}` : '') + (d.date ? `\n• Preferred date: ${d.date}` : '') + (d.guests ? `\n• Guests: ${d.guests}` : '') + `\n\n${d.message}`;
+    const msg = `Hello Elementa Farms! I have an enquiry.\n\n• About: ${d.topic}\n• Name: ${d.name}\n• Phone: ${d.phone}` + (d.email ? `\n• Email: ${d.email}` : '') + (d.date ? `\n• Preferred date: ${d.date}` : '') + (d.guests ? `\n• Guests: ${d.guests}` : '') + (window.EFsource() ? `\n• Found us on: ${window.EFsource()}` : '') + `\n\n${d.message}`;
     if (e.submitter && e.submitter.value === 'email') location.href = `mailto:sales@elementafarms.com?subject=${encodeURIComponent('Enquiry: ' + d.topic)}&body=${encodeURIComponent(msg)}`;
     else open(`https://wa.me/919138740110?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     $('.sent', form).hidden = false;

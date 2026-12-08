@@ -201,7 +201,7 @@
   function message() {
     const L = lines();
     let m = `Hello Elementa Farms! I'd like to make a booking request.\n\n` + L.map(([k, v]) => `• ${k}: ${v.replace(/^[^\w\d]+\s/, '')}`).join('\n');
-    m += `\n\n• Name: ${S.name}\n• Mobile: ${S.phone}` + (S.email ? `\n• Email: ${S.email}` : '') + (S.notes ? `\n• Notes: ${S.notes}` : '') + `\n\nRequest ID: ${S.id}`;
+    m += `\n\n• Name: ${S.name}\n• Mobile: ${S.phone}` + (S.email ? `\n• Email: ${S.email}` : '') + (S.notes ? `\n• Notes: ${S.notes}` : '') + (window.EFsource && window.EFsource() ? `\n• Found us on: ${window.EFsource()}` : '') + `\n\nRequest ID: ${S.id}`;
     return m;
   }
   function ticket() {

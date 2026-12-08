@@ -84,6 +84,8 @@ BUSINESS = {
     "image": [SITE_URL + f"img/{n}.jpg" for n in ("og", "hall-gold", "suite", "night-terrace", "reception", "hall-ivory")],
     "address": {"@type": "PostalAddress", "streetAddress": "Murthal Road, opposite ASR CNG Filling Station, Rajiv Gandhi Colony",
                 "addressLocality": "Sonipat", "addressRegion": "Haryana", "postalCode": "131001", "addressCountry": "IN"},
+    # Coordinates of the Google Maps place itself (read off its Maps page 2026-12-08), not a guess
+    "geo": {"@type": "GeoCoordinates", "latitude": 29.0142716, "longitude": 77.0484142},
     "hasMap": MAPS,
     "areaServed": [{"@type": "City", "name": "Sonipat"}, {"@type": "State", "name": "Haryana"}],
     "sameAs": ["https://www.instagram.com/elementafarms/"],
@@ -123,6 +125,113 @@ EXTRA = {
     ],
 }
 
+# Client facts (fix 3 of the 2026-12-08 AI-visibility audit). Fill a value only once the client confirms it, then
+# rebuild: it shows in the FAQ answers ({{facts:...}} tokens), the JSON-LD and llms.txt. None = "shared on enquiry".
+FACTS = {
+    "hall1": None,       # (seated, floating) guests, e.g. (250, 400)
+    "hall2": None,       # (seated, floating)
+    "lawn": None,        # guests
+    "plate": None,       # (veg_from, nonveg_from) rupees per plate
+    "rooms": None,       # (super_deluxe_from, deluxe_from) rupees per night
+    "stay_times": None,  # ("12:00", "11:00") check-in, check-out
+    "restaurant": None,  # ("12:00", "23:30") opens, closes, every day
+    "club": None,        # ("20:00", "01:00")
+    "pool": None,        # ("07:00", "19:00")
+}
+ASK = "Call or WhatsApp +91 91387 40110"
+
+
+def rupees(n):
+    return f"₹{n:,}"
+
+
+def t12(hm):
+    h, m = map(int, hm.split(":"))
+    return f"{(h % 12) or 12}{f':{m:02d}' if m else ''} {'am' if h < 12 else 'pm'}"
+
+
+def hours_text():
+    f, bits = FACTS, []
+    for k, name in (("restaurant", "the restaurant"), ("club", "the Hypnosis Club"), ("pool", "the pool")):
+        if f[k]:
+            bits.append(f"{name} is open {t12(f[k][0])} to {t12(f[k][1])}")
+    if not bits:
+        return ""
+    s = (", ".join(bits[:-1]) + " and " + bits[-1]) if len(bits) > 1 else bits[0]
+    return s[0].upper() + s[1:] + ", every day."
+
+
+def fact_text(key):
+    """Answer text from FACTS, falling back to the 'shared on enquiry' wording while a fact is missing."""
+    f = FACTS
+    if key == "banquet":
+        bits = [f"{n} seats {f[k][0]:,} guests ({f[k][1]:,} floating)" for k, n in (("hall1", "Banquet Hall 1"), ("hall2", "Banquet Hall 2")) if f[k]]
+        if f["lawn"]:
+            bits.append(f"the lawn takes up to {f['lawn']:,} guests")
+        if f["plate"]:
+            bits.append(f"veg packages start at {rupees(f['plate'][0])} and non-veg at {rupees(f['plate'][1])} a plate")
+        if not bits:
+            return ("Capacities and packages depend on the hall, date and occasion, so we share them when you enquire. "
+                    "Tell us your date, occasion and guest count.")
+        s = "; ".join(bits)
+        return s[0].upper() + s[1:] + ". Final packages depend on your date, menu and guest count: tell us yours."
+    if key == "rooms":
+        bits = []
+        if f["rooms"]:
+            bits.append(f"Super Deluxe rooms start at {rupees(f['rooms'][0])} and Deluxe rooms at {rupees(f['rooms'][1])} a night.")
+        if f["stay_times"]:
+            bits.append(f"Check-in is from {t12(f['stay_times'][0])} and check-out by {t12(f['stay_times'][1])}.")
+        if not bits:
+            return f"Tariffs and the full list of in-room facilities are shared when you enquire. {ASK} with your dates and we'll confirm availability."
+        return " ".join(bits) + f" {ASK} with your dates to check availability."
+    if key == "prices":
+        known = [fact_text("banquet") if any(f[k] for k in ("hall1", "hall2", "lawn", "plate")) else "",
+                 fact_text("rooms") if f["rooms"] else ""]
+        known = [k.split(" Final packages")[0].split(f" {ASK}")[0] for k in known if k]
+        if not known:
+            return f"Room tariffs, banquet packages, capacities and timings are shared when you enquire, so we can match them to your dates and guest count. {ASK}."
+        return " ".join(known) + f" {ASK} for anything else."
+    if key == "club":
+        when = f"It's open {t12(f['club'][0])} to {t12(f['club'][1])}." if f["club"] else "Timings are shared on enquiry."
+        return f"Our club at Elementa Farms for music, lights and late nights with friends, and for after-parties when you celebrate with us. {when}"
+    if key == "hours-qa":  # a whole FAQ entry, only once timings are known
+        h = hours_text()
+        return f'<details class="qa"><summary>What are your timings?</summary><div class="a"><p>{h}</p></div></details>' if h else ""
+    raise SystemExit(f"unknown facts token {key}")
+
+
+def apply_facts():
+    """Put confirmed facts into the JSON-LD nodes."""
+    f = FACTS
+    for i, k in enumerate(("hall1", "hall2")):
+        if f[k]:
+            EXTRA["celebrations"][i]["maximumAttendeeCapacity"] = f[k][1]
+    if f["lawn"]:
+        EXTRA["celebrations"][2]["maximumAttendeeCapacity"] = f["lawn"]
+    if f["rooms"]:
+        for i, price in enumerate(f["rooms"]):
+            room = EXTRA["stay"][i]
+            EXTRA["stay"].append({"@type": "Offer", "itemOffered": {"@id": room["@id"]}, "price": str(price), "priceCurrency": "INR",
+                                  "description": f"{room['name']}, starting price per night"})
+    if f["stay_times"]:
+        BUSINESS["checkinTime"], BUSINESS["checkoutTime"] = f["stay_times"]
+
+
+def llms_facts():
+    f, out = FACTS, []
+    if any(f[k] for k in ("hall1", "hall2", "lawn", "plate")):
+        out.append("Banquets: " + fact_text("banquet").split(" Final packages")[0])
+    if f["rooms"] or f["stay_times"]:
+        out.append("Rooms: " + fact_text("rooms").split(f" {ASK}")[0])
+    if hours_text():
+        out.append("Timings: " + hours_text())
+    if not all(f.values()):
+        out.append("Anything not listed here (room tariffs, banquet capacities and packages, timings) is shared on enquiry.")
+    out.append("Banquet bookings are open for December, January and February.")
+    return "\n".join(f"- {o}" for o in out)
+
+
+apply_facts()
 
 LLMS = f"""# Elementa Farms
 
@@ -138,7 +247,7 @@ farm-produce business.
 - Email: sales@elementafarms.com
 - Instagram: https://www.instagram.com/elementafarms/
 - Google Maps: {MAPS}
-- Room tariffs, banquet capacities and timings are shared on enquiry. Banquet bookings are open for December, January and February.
+{llms_facts()}
 
 ## Pages
 
@@ -164,10 +273,6 @@ def load_menu():
         MENU_CACHE.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(MENU_SRC, MENU_CACHE)
     return json.loads(MENU_CACHE.read_text(encoding="utf-8"))
-
-
-def rupees(n):
-    return f"₹{n:,}"
 
 
 def menu_parts(menu):
@@ -262,6 +367,7 @@ def render(slug, text, partials, ver, menu):
     html = re.sub(r"\{\{img:([a-z0-9-]+)(\|eager)?\}\}", lambda mm: img(mm.group(1), "{{root}}", bool(mm.group(2))), html)
     html = re.sub(r"\{\{src:([a-z0-9-]+)(-m)?\}\}", lambda mm: f"{{{{root}}}}img/{mm.group(1)}{mm.group(2) or ''}.jpg", html)
     html = re.sub(r"\{\{i:([a-z]+)\}\}", lambda mm: icon(mm.group(1)), html)
+    html = re.sub(r"\{\{facts:([a-z-]+)\}\}", lambda mm: fact_text(mm.group(1)), html)
     html = html.replace("{{root}}", root).replace("{{year}}", str(datetime.date.today().year)).replace("{{maps}}", MAPS.replace("&", "&amp;"))
     nav = meta.get("nav", slug)
     html = html.replace(f'data-nav="{nav}"', f'data-nav="{nav}" aria-current="page"')
