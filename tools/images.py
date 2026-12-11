@@ -14,6 +14,7 @@ from PIL import Image, ImageFilter, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "src-photos" / "site"
 NEW = ROOT / "src-photos" / "insta"
+CLIENT = ROOT / "src-photos" / "client"   # real photos the client sent on 2026-12-11 (WhatsApp size)
 PROP = ROOT.parent / "elementa-farms-proposal" / "insta"
 HQ = PROP / "frames_hq"
 FR = PROP / "frames"
@@ -49,6 +50,15 @@ PHOTOS = {
     "dessert": (hq("r6_banquet_03"), (0, 520, 1080, 1560), "Dessert served in a gold stand"),
     "event": (hq("r6_banquet_07"), (0, 380, 1080, 1640), "Guests celebrating in the banquet hall"),
     "telephone": (hq("r9_phone_01"), (0, 700, 1080, 1920), "Vintage telephone at the reception"),
+    # real photos from the client (2026-12-11); room type not confirmed, so captions stay generic
+    "room-1": (CLIENT / "room-bed-wide.jpg", None, "Guest room with a double bed and a glass balcony door at Elementa Farms, Sonipat"),
+    "room-2": (CLIENT / "room-bed-angle.jpg", None, "Guest room with a velvet headboard and floral cushions"),
+    "room-3": (CLIENT / "room-bed-portrait.jpg", None, "Guest room with cove lighting and a ceiling fan"),
+    "room-tv": (CLIENT / "room-tv-desk.jpg", None, "Guest room with a wall TV, work desk, mini fridge and kettle"),
+    "bath-shower": (CLIENT / "bath-shower.jpg", None, "Attached bathroom with a rain shower and a vessel basin"),
+    "bath-vanity": (CLIENT / "bath-vanity-b.jpg", None, "Attached bathroom with a wooden vanity and a patterned tile wall"),
+    "courtyard": (CLIENT / "courtyard-day.jpg", None, "Garden courtyard between the room blocks at Elementa Farms"),
+    "garden-lamp": (CLIENT / "garden-lamp-path.jpg", None, "Lamp-lit garden path at night"),
     # Instagram posts (shown as posts, text included)
     "post-banquets": (PROP / "p1_banquets_hd.webp", None, "Instagram post: Banquets booking open for December, January, February"),
     "post-reception": (PROP / "r2.jpg", None, "Instagram reel: the reception at Elementa Farms"),
@@ -69,9 +79,11 @@ def save(im, path, width, quality=82):
     return im.size
 
 
-def photos():
+def photos(only=None):
     OUT.mkdir(parents=True, exist_ok=True)
     for name, (src, box, _alt) in PHOTOS.items():
+        if only and name not in only:
+            continue
         im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
         if box:
             im = im.crop(box)
@@ -115,6 +127,10 @@ def reels():
 
 
 if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 1:          # py -P tools/images.py room-1 room-2 ...  (just these photos)
+        photos(set(sys.argv[1:]))
+        raise SystemExit
     photos()
     og_image()
     reels()

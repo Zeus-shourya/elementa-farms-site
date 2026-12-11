@@ -74,14 +74,15 @@ BUSINESS = {
     "@type": ["Resort", "EventVenue", "Restaurant"],
     "@id": BIZ,
     "name": "Elementa Farms",
-    "description": ("Resort on Murthal Road, Sonipat with Super Deluxe and Deluxe rooms, a Dine In restaurant with 360 veg and "
+    "description": ("Resort on Murthal Road, Sonipat with 12 Super Deluxe and Deluxe rooms, a Dine In restaurant with 360 veg and "
                     "non-veg dishes, three private dining rooms, the Hypnosis Club, a swimming pool, two rooftops, two banquet "
                     "halls and a lawn for weddings, receptions, birthdays and corporate events."),
     "url": SITE_URL,
     "telephone": "+91-9138740110",
     "email": "sales@elementafarms.com",
+    "numberOfRooms": 12,  # client, 2026-12-11
     "logo": {"@type": "ImageObject", "url": SITE_URL + "img/elementa-logo.png", "width": 900, "height": 256},
-    "image": [SITE_URL + f"img/{n}.jpg" for n in ("og", "hall-gold", "suite", "night-terrace", "reception", "hall-ivory")],
+    "image": [SITE_URL + f"img/{n}.jpg" for n in ("og", "hall-gold", "room-1", "night-terrace", "reception", "hall-ivory", "bath-shower", "courtyard")],
     "address": {"@type": "PostalAddress", "streetAddress": "Murthal Road, opposite ASR CNG Filling Station, Rajiv Gandhi Colony",
                 "addressLocality": "Sonipat", "addressRegion": "Haryana", "postalCode": "131001", "addressCountry": "IN"},
     # Coordinates of the Google Maps place itself (read off its Maps page 2026-12-08), not a guess
@@ -240,7 +241,7 @@ apply_facts()
 
 LLMS = f"""# Elementa Farms
 
-> Resort, restaurant and banquet venue on Murthal Road, Sonipat, Haryana. Rooms (Super Deluxe and Deluxe), a Dine In
+> Resort, restaurant and banquet venue on Murthal Road, Sonipat, Haryana. 12 rooms (Super Deluxe and Deluxe), a Dine In
 > restaurant with 360 veg and non-veg dishes, three private dining rooms, the Hypnosis Club, a swimming pool, two
 > rooftops, two banquet halls and a lawn for weddings and events.
 
