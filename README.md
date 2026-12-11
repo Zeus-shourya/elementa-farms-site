@@ -14,7 +14,7 @@ form) · Book (booking wizard) · 404.
 ## Booking system (js/booking.js)
 Stay / Dine In / Celebrate → calendar (range for stays, single date otherwise), time slots (club has late
 slots), guests, details with validation → review ticket with a request ID → "Send on WhatsApp" (pre-filled message to
-+91 91387 40110) or email (sales@elementafarms.com). No backend: the team confirms on WhatsApp. Links can prefill it:
++91 91387 40110; celebrations go to the banquet number +91 91387 40108) or email (sales@elementafarms.com). No backend: the team confirms on WhatsApp. Links can prefill it:
 `book/?type=stay|dine|celebrate&venue=superdeluxe|deluxe|restaurant|pdr|club|hall1|hall2|lawn|rooftop&date=YYYY-MM-DD&guests=N`.
 Old links still work: `type=cafe` / `venue=cafe` open Dine In (restaurant), `venue=suite|sage` map to Super Deluxe / Deluxe.
 The quick booking bar on Home/Stay builds these links.
@@ -39,7 +39,8 @@ Tokens: `{{root}} {{i:icon}} {{img:name}} {{src:name}} {{quick}} {{year}}`; imag
 ## Client changes (Dec 2026)
 Rooms are Super Deluxe Room and Deluxe Room; no café anywhere on the site (the two Instagram posts that said
 "Café" were replaced by reel covers); Dine In describes the whole Dining In menu (360 dishes, same menu as the QR
-ordering app); bookings by call or WhatsApp on +91 91387 40110 (shown on the booking page, footer, contact).
+ordering app); bookings by call or WhatsApp: Reception +91 91387 40110 (rooms, Dine In, general) and Banquets +91 91387 40108
+(weddings and events; the booking wizard and contact form send celebrations there). Both shown on the booking page, footer, contact.
 
 ## Still needed from the client
 Room tariffs/amenities, timings, hall capacities, real photos of pool/rooftops/club/PDRs,

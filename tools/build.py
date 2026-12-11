@@ -95,8 +95,12 @@ BUSINESS = {
     "currenciesAccepted": "INR",
     "priceRange": "₹₹₹",
     "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": a, "value": True} for a in AMENITIES],
-    "contactPoint": {"@type": "ContactPoint", "telephone": "+91-9138740110", "email": "sales@elementafarms.com",
-                     "contactType": "reservations"},
+    "contactPoint": [
+        {"@type": "ContactPoint", "name": "Reception", "telephone": "+91-9138740110", "email": "sales@elementafarms.com",
+         "contactType": "reservations", "description": "Rooms, Dine In tables and general enquiries (call and WhatsApp)"},
+        {"@type": "ContactPoint", "name": "Banquets and events", "telephone": "+91-9138740108", "email": "sales@elementafarms.com",
+         "contactType": "sales", "description": "Weddings, receptions, parties and corporate events (call and WhatsApp)"},
+    ],
     "potentialAction": {"@type": "ReserveAction", "target": {"@type": "EntryPoint", "urlTemplate": SITE_URL + "book/"}},
 }
 WEBSITE = {"@type": "WebSite", "@id": WEB, "url": SITE_URL, "name": "Elementa Farms", "inLanguage": "en-IN", "publisher": {"@id": BIZ}}
@@ -115,13 +119,13 @@ EXTRA = {
     "celebrations": [
         {"@type": "EventVenue", "@id": SITE_URL + "celebrations/#hall-1", "name": "Banquet Hall 1 (Gold), Elementa Farms",
          "description": "Ornate walls, sweeping drapes and crystal chandeliers: a grand, gold-toned hall for weddings, receptions and big family occasions.",
-         "image": SITE_URL + "img/hall-gold.jpg", "containedInPlace": {"@id": BIZ}},
+         "image": SITE_URL + "img/hall-gold.jpg", "telephone": "+91-9138740108", "containedInPlace": {"@id": BIZ}},
         {"@type": "EventVenue", "@id": SITE_URL + "celebrations/#hall-2", "name": "Banquet Hall 2 (Ivory), Elementa Farms",
          "description": "Soaring ivory drapes and soft light for receptions, engagements, birthdays and corporate evenings.",
-         "image": SITE_URL + "img/hall-ivory.jpg", "containedInPlace": {"@id": BIZ}},
+         "image": SITE_URL + "img/hall-ivory.jpg", "telephone": "+91-9138740108", "containedInPlace": {"@id": BIZ}},
         {"@type": "EventVenue", "@id": SITE_URL + "celebrations/#lawn", "name": "Lawn, Elementa Farms",
          "description": "Lit fountains and garden paths for mehndi, sangeet, cocktail evenings and parties.",
-         "image": SITE_URL + "img/fountain.jpg", "containedInPlace": {"@id": BIZ}},
+         "image": SITE_URL + "img/fountain.jpg", "telephone": "+91-9138740108", "containedInPlace": {"@id": BIZ}},
     ],
 }
 
@@ -138,7 +142,8 @@ FACTS = {
     "club": None,        # ("20:00", "01:00")
     "pool": None,        # ("07:00", "19:00")
 }
-ASK = "Call or WhatsApp +91 91387 40110"
+ASK = "Call or WhatsApp Reception on +91 91387 40110"
+ASK_BANQUET = "call or WhatsApp our banquet team on +91 91387 40108"
 
 
 def rupees(n):
@@ -172,9 +177,9 @@ def fact_text(key):
             bits.append(f"veg packages start at {rupees(f['plate'][0])} and non-veg at {rupees(f['plate'][1])} a plate")
         if not bits:
             return ("Capacities and packages depend on the hall, date and occasion, so we share them when you enquire. "
-                    "Tell us your date, occasion and guest count.")
+                    f"Tell us your date, occasion and guest count: {ASK_BANQUET}.")
         s = "; ".join(bits)
-        return s[0].upper() + s[1:] + ". Final packages depend on your date, menu and guest count: tell us yours."
+        return s[0].upper() + s[1:] + f". Final packages depend on your date, menu and guest count: {ASK_BANQUET}."
     if key == "rooms":
         bits = []
         if f["rooms"]:
@@ -189,7 +194,7 @@ def fact_text(key):
                  fact_text("rooms") if f["rooms"] else ""]
         known = [k.split(" Final packages")[0].split(f" {ASK}")[0] for k in known if k]
         if not known:
-            return f"Room tariffs, banquet packages, capacities and timings are shared when you enquire, so we can match them to your dates and guest count. {ASK}."
+            return f"Room tariffs, banquet packages, capacities and timings are shared when you enquire, so we can match them to your dates and guest count. {ASK} (banquets and events: +91 91387 40108)."
         return " ".join(known) + f" {ASK} for anything else."
     if key == "club":
         when = f"It's open {t12(f['club'][0])} to {t12(f['club'][1])}." if f["club"] else "Timings are shared on enquiry."
@@ -243,7 +248,8 @@ Despite the name, Elementa Farms is a hospitality venue (rooms, restaurant, even
 farm-produce business.
 
 - Address: Murthal Road, opposite ASR CNG Filling Station, Rajiv Gandhi Colony, Sonipat, Haryana 131001, India
-- Bookings (call and WhatsApp): +91 91387 40110
+- Reception, for rooms, Dine In tables and general enquiries (call and WhatsApp): +91 91387 40110
+- Banquets and events, for weddings, receptions, parties and corporate events (call and WhatsApp): +91 91387 40108
 - Email: sales@elementafarms.com
 - Instagram: https://www.instagram.com/elementafarms/
 - Google Maps: {MAPS}

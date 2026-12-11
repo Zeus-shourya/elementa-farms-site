@@ -5,7 +5,8 @@
   if (!app) return;
   const $ = (s, el = app) => el.querySelector(s);
   const $$ = (s, el = app) => [...el.querySelectorAll(s)];
-  const WA = '919138740110', MAIL = 'sales@elementafarms.com';
+  // Rooms and Dine In go to Reception, celebrations to the banquet team
+  const WA = { stay: '919138740110', dine: '919138740110', celebrate: '919138740108' }, MAIL = 'sales@elementafarms.com';
   const store = (window.EF && window.EF.store) || { get: () => null, set: () => {} };
 
   const TYPE = { stay: 'Room stay', dine: 'Dine In table', celebrate: 'Celebration / event' };
@@ -212,7 +213,7 @@
       `<div class="t-cut"></div><div class="t-row"><span>Name</span><b>${esc(S.name)}</b></div><div class="t-row"><span>Mobile</span><b>${esc(S.phone)}</b></div>` +
       (S.email ? `<div class="t-row"><span>Email</span><b>${esc(S.email)}</b></div>` : '') + (S.notes ? `<div class="t-row"><span>Notes</span><b>${esc(S.notes)}</b></div>` : '');
     const msg = message();
-    $('[data-send="wa"]').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+    $('[data-send="wa"]').href = `https://wa.me/${WA[S.type] || WA.stay}?text=${encodeURIComponent(msg)}`;
     $('[data-send="email"]').href = `mailto:${MAIL}?subject=${encodeURIComponent(`Booking request ${S.id}: ${TYPE[S.type]}`)}&body=${encodeURIComponent(msg)}`;
   }
   $$('[data-send]').forEach(a => a.addEventListener('click', () => setTimeout(done, 350)));

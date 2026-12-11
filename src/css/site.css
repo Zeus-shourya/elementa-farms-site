@@ -615,6 +615,11 @@ body.leaving { opacity: 0; transition: opacity .22s ease; }
   .bk-nav .btn { flex: 1; justify-content: center; }
 }
 .igrid.c3 { grid-template-columns: repeat(3, 1fr); }
+/* contact page: reception and banquet numbers side by side */
+.contact-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.contact-cards .icard p { overflow-wrap: anywhere; }
+.contact-cards .icard small { display: block; margin-top: 4px; font-size: .8rem; opacity: .75; }
+@media (max-width: 900px) { .contact-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .contact-cards .ic-mail { order: 1; } .contact-cards .ic-insta { order: 2; } }
 @media (max-width: 900px) { .igrid.c3 { grid-template-columns: 1fr; } }
 @media (max-width: 640px) {
   .scroller-head { flex-direction: column; align-items: flex-start; }

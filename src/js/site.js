@@ -253,7 +253,7 @@
     const d = Object.fromEntries(new FormData(form));
     const msg = `Hello Elementa Farms! I have an enquiry.\n\n• About: ${d.topic}\n• Name: ${d.name}\n• Phone: ${d.phone}` + (d.email ? `\n• Email: ${d.email}` : '') + (d.date ? `\n• Preferred date: ${d.date}` : '') + (d.guests ? `\n• Guests: ${d.guests}` : '') + (window.EFsource() ? `\n• Found us on: ${window.EFsource()}` : '') + `\n\n${d.message}`;
     if (e.submitter && e.submitter.value === 'email') location.href = `mailto:sales@elementafarms.com?subject=${encodeURIComponent('Enquiry: ' + d.topic)}&body=${encodeURIComponent(msg)}`;
-    else open(`https://wa.me/919138740110?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    else open(`https://wa.me/${/Banquet|Lawn/.test(d.topic) ? '919138740108' : '919138740110'}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     $('.sent', form).hidden = false;
   }));
 
