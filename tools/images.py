@@ -29,15 +29,10 @@ def hq(still):
 
 # name: (source, crop box or None, alt text)
 PHOTOS = {
-    # property renders from elementafarms.com
+    # property renders from the old elementafarms.com (hall-gold, suite, sage-room, lounge, lounge-aerial removed 2026-12-14)
     "reception": (SITE / "reception-desk-DU21ruVL.jpg", (0, 58, 1280, 800), "Reception and welcome lounge at Elementa Farms, Sonipat"),
     "reception-lounge": (SITE / "reception-lounge-D-mfmyXp.jpg", (0, 58, 1280, 800), "Reception lounge with curved sofa and greenery"),
     "staircase": (SITE / "reception-staircase-pgNAMn2z.jpg", (0, 50, 1280, 657), "Reception staircase and lounge"),
-    "lounge": (SITE / "lounge-green-sofa-DOSdXdXu.jpg", None, "Lounge with curved sage sofa"),
-    "lounge-aerial": (SITE / "lounge-aerial-BOmK_Fnb.jpg", None, "The lounge seen from above"),
-    "suite": (SITE / "bedroom-suite-Drho_FUV.jpg", None, "Super Deluxe Room at Elementa Farms, Sonipat"),
-    "sage-room": (SITE / "bedroom-sage-ya4LvVNI.jpg", None, "Deluxe Room at Elementa Farms, Sonipat"),
-    "hall-gold": (SITE / "banquet-hall-gold-BXw4H0il.jpg", None, "Banquet Hall 1, gold setting, for weddings at Elementa Farms, Sonipat"),
     "hall-ivory": (SITE / "banquet-hall-white-D987HE0L.jpg", None, "Banquet Hall 2, ivory setting, for receptions and parties at Elementa Farms"),
     # Instagram photos and reel stills
     "night-terrace": (NEW / "p_openskies.webp", (0, 660, 1440, 1215), "Open-air dining terrace and arched facade of Elementa Farms at night"),
@@ -99,7 +94,7 @@ def photos(only=None):
 
 
 def og_image():
-    base = Image.open(OUT / "hall-gold.jpg").convert("RGB")
+    base = Image.open(OUT / "chandelier-hall.jpg").convert("RGB")  # real photo; the renders were removed 2026-12-14
     base = ImageOps.fit(base, (1200, 630), Image.LANCZOS, centering=(0.5, 0.45))
     veil = Image.new("RGB", base.size, (255, 252, 247))
     mask = Image.linear_gradient("L").rotate(90).resize(base.size)        # light on the left

@@ -19,7 +19,7 @@
   };
   const VALID = { stay: ['superdeluxe', 'deluxe', 'any'], dine: ['restaurant', 'pdr', 'club'], celebrate: ['hall1', 'hall2', 'lawn', 'rooftop', 'pdr', 'celebration', 'unsure'] };
   const DEF_VENUE = { stay: 'any', dine: 'restaurant', celebrate: 'unsure' };
-  const IMG = { stay: 'suite', dine: 'food', celebrate: 'hall-gold', superdeluxe: 'suite', deluxe: 'sage-room', hall2: 'hall-ivory', lawn: 'fountain', restaurant: 'terrace' };
+  const IMG = { stay: 'room-1', dine: 'food', celebrate: 'chandelier-hall', superdeluxe: 'room-1', deluxe: 'room-tv', hall2: 'hall-ivory', lawn: 'fountain', restaurant: 'terrace' };
   const SLOTS = {
     day: ['12:30 PM', '1:30 PM', '2:30 PM', '4:00 PM', '6:00 PM', '7:00 PM', '8:00 PM', '9:00 PM', '10:00 PM'],
     club: ['8:00 PM', '9:00 PM', '10:00 PM', '11:00 PM'],

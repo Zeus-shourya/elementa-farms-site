@@ -3,7 +3,7 @@
   py -P tools/build.py
 
 Pages live in src/pages/<slug>.html and start with a JSON comment:
-  <!--page {"title": "...", "desc": "...", "nav": "stay", "og": "suite"} -->
+  <!--page {"title": "...", "desc": "...", "nav": "stay", "og": "room-1"} -->
 Tokens: {{root}} {{header}} {{footer}} {{quick}} {{year}} {{i:icon}} {{img:name}} {{img:name|eager}} {{src:name}}
 """
 import datetime
@@ -82,7 +82,7 @@ BUSINESS = {
     "email": "sales@elementafarms.com",
     "numberOfRooms": 12,  # client, 2026-12-11
     "logo": {"@type": "ImageObject", "url": SITE_URL + "img/elementa-logo.png", "width": 900, "height": 256},
-    "image": [SITE_URL + f"img/{n}.jpg" for n in ("og", "hall-gold", "room-1", "night-terrace", "reception", "hall-ivory", "bath-shower", "courtyard")],
+    "image": [SITE_URL + f"img/{n}.jpg" for n in ("og", "chandelier-hall", "room-1", "night-terrace", "reception", "hall-ivory", "bath-shower", "courtyard")],
     "address": {"@type": "PostalAddress", "streetAddress": "Murthal Road, opposite ASR CNG Filling Station, Rajiv Gandhi Colony",
                 "addressLocality": "Sonipat", "addressRegion": "Haryana", "postalCode": "131001", "addressCountry": "IN"},
     # Coordinates of the Google Maps place itself (read off its Maps page 2026-12-08), not a guess
@@ -111,16 +111,16 @@ EXTRA = {
     "stay": [
         {"@type": "HotelRoom", "@id": SITE_URL + "stay/#super-deluxe", "name": "Super Deluxe Room",
          "description": "Our most spacious room: warm wood, soft gold accents and a sitting corner of its own. Made for couples, families and longer stays.",
-         "image": SITE_URL + "img/suite.jpg", "bed": {"@type": "BedDetails", "typeOfBed": "Double", "numberOfBeds": 1},
+         "image": SITE_URL + "img/room-1.jpg", "bed": {"@type": "BedDetails", "typeOfBed": "Double", "numberOfBeds": 1},
          "containedInPlace": {"@id": BIZ}},
         {"@type": "HotelRoom", "@id": SITE_URL + "stay/#deluxe", "name": "Deluxe Room",
          "description": "Soft sage walls, warm lighting and a calm, restful setting. Made for a quiet weekend away from the everyday.",
-         "image": SITE_URL + "img/sage-room.jpg", "containedInPlace": {"@id": BIZ}},
+         "image": SITE_URL + "img/room-tv.jpg", "containedInPlace": {"@id": BIZ}},
     ],
     "celebrations": [
         {"@type": "EventVenue", "@id": SITE_URL + "celebrations/#hall-1", "name": "Banquet Hall 1 (Gold), Elementa Farms",
          "description": "Ornate walls, sweeping drapes and crystal chandeliers: a grand, gold-toned hall for weddings, receptions and big family occasions.",
-         "image": SITE_URL + "img/hall-gold.jpg", "telephone": "+91-9138740108", "containedInPlace": {"@id": BIZ}},
+         "image": SITE_URL + "img/chandelier-hall.jpg", "telephone": "+91-9138740108", "containedInPlace": {"@id": BIZ}},
         {"@type": "EventVenue", "@id": SITE_URL + "celebrations/#hall-2", "name": "Banquet Hall 2 (Ivory), Elementa Farms",
          "description": "Soaring ivory drapes and soft light for receptions, engagements, birthdays and corporate evenings.",
          "image": SITE_URL + "img/hall-ivory.jpg", "telephone": "+91-9138740108", "containedInPlace": {"@id": BIZ}},
