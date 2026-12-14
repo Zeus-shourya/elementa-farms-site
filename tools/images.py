@@ -54,6 +54,7 @@ PHOTOS = {
     "bath-vanity": (CLIENT / "bath-vanity-b.jpg", None, "Attached bathroom with a wooden vanity and a patterned tile wall"),
     "courtyard": (CLIENT / "courtyard-day.jpg", None, "Garden courtyard between the room blocks at Elementa Farms"),
     "garden-lamp": (CLIENT / "garden-lamp-path.jpg", None, "Lamp-lit garden path at night"),
+    "jacuzzi": (CLIENT / "super-deluxe-jacuzzi.jpg", None, "Jacuzzi in the Super Deluxe Room at Elementa Farms, Sonipat"),  # client, 2026-12-14
     # Instagram posts (shown as posts, text included)
     "post-banquets": (PROP / "p1_banquets_hd.webp", None, "Instagram post: Banquets booking open for December, January, February"),
     "post-reception": (PROP / "r2.jpg", None, "Instagram reel: the reception at Elementa Farms"),

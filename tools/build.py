@@ -110,7 +110,8 @@ WEBSITE = {"@type": "WebSite", "@id": WEB, "url": SITE_URL, "name": "Elementa Fa
 EXTRA = {
     "stay": [
         {"@type": "HotelRoom", "@id": SITE_URL + "stay/#super-deluxe", "name": "Super Deluxe Room",
-         "description": "Our most spacious room: a double bed with a padded velvet headboard, soft cove lighting, a wall TV and work desk, and an attached bathroom with a rain shower. Made for couples, families and longer stays.",
+         "description": "Our most spacious room, with its own jacuzzi: a double bed with a padded velvet headboard, soft cove lighting, a wall TV and work desk, and an attached bathroom with a rain shower. Made for couples, families and longer stays.",
+         "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Jacuzzi", "value": True}],
          "image": SITE_URL + "img/room-1.jpg", "bed": {"@type": "BedDetails", "typeOfBed": "Double", "numberOfBeds": 1},
          "containedInPlace": {"@id": BIZ}},
         {"@type": "HotelRoom", "@id": SITE_URL + "stay/#deluxe", "name": "Deluxe Room",
@@ -184,7 +185,7 @@ def fact_text(key):
     if key == "rooms":
         bits = []
         if f["rooms"]:
-            bits.append(f"Super Deluxe rooms start at {rupees(f['rooms'][0])} and Deluxe rooms at {rupees(f['rooms'][1])} a night.")
+            bits.append(f"Super Deluxe rooms, which have their own jacuzzi, start at {rupees(f['rooms'][0])} and Deluxe rooms at {rupees(f['rooms'][1])} a night.")
         if f["stay_times"]:
             bits.append(f"Check-in is from {t12(f['stay_times'][0])} and check-out by {t12(f['stay_times'][1])}.")
         if not bits:
