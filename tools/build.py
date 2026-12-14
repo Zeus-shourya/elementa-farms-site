@@ -110,11 +110,11 @@ WEBSITE = {"@type": "WebSite", "@id": WEB, "url": SITE_URL, "name": "Elementa Fa
 EXTRA = {
     "stay": [
         {"@type": "HotelRoom", "@id": SITE_URL + "stay/#super-deluxe", "name": "Super Deluxe Room",
-         "description": "Our most spacious room: warm wood, soft gold accents and a sitting corner of its own. Made for couples, families and longer stays.",
+         "description": "Our most spacious room: a double bed with a padded velvet headboard, soft cove lighting, a wall TV and work desk, and an attached bathroom with a rain shower. Made for couples, families and longer stays.",
          "image": SITE_URL + "img/room-1.jpg", "bed": {"@type": "BedDetails", "typeOfBed": "Double", "numberOfBeds": 1},
          "containedInPlace": {"@id": BIZ}},
         {"@type": "HotelRoom", "@id": SITE_URL + "stay/#deluxe", "name": "Deluxe Room",
-         "description": "Soft sage walls, warm lighting and a calm, restful setting. Made for a quiet weekend away from the everyday.",
+         "description": "A calm, comfortable room with a double bed, warm cove lighting, a wall TV, mini fridge and electric kettle, and an attached bathroom. Made for a quiet weekend away from the everyday.",
          "image": SITE_URL + "img/room-tv.jpg", "containedInPlace": {"@id": BIZ}},
     ],
     "celebrations": [
