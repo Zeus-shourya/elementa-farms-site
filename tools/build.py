@@ -137,7 +137,7 @@ FACTS = {
     "hall2": None,       # (seated, floating)
     "lawn": None,        # guests
     "plate": None,       # (veg_from, nonveg_from) rupees per plate
-    "rooms": None,       # (super_deluxe_from, deluxe_from) rupees per night
+    "rooms": (6000, 4500),  # (super_deluxe_from, deluxe_from) rupees per night; user, 2026-12-14
     "stay_times": None,  # ("12:00", "11:00") check-in, check-out
     "restaurant": None,  # ("12:00", "23:30") opens, closes, every day
     "club": None,        # ("20:00", "01:00")
@@ -231,8 +231,11 @@ def llms_facts():
         out.append("Rooms: " + fact_text("rooms").split(f" {ASK}")[0])
     if hours_text():
         out.append("Timings: " + hours_text())
-    if not all(f.values()):
-        out.append("Anything not listed here (room tariffs, banquet capacities and packages, timings) is shared on enquiry.")
+    missing = [name for keys, name in ((("hall1", "hall2", "lawn", "plate"), "banquet capacities and packages"),
+                                       (("rooms", "stay_times"), "room details"),
+                                       (("restaurant", "club", "pool"), "timings")) if not all(f[k] for k in keys)]
+    if missing:
+        out.append(f"Anything not listed here ({', '.join(missing)}) is shared on enquiry.")
     out.append("Banquet bookings are open for December, January and February.")
     return "\n".join(f"- {o}" for o in out)
 

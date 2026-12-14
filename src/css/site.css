@@ -617,6 +617,9 @@ body.leaving { opacity: 0; transition: opacity .22s ease; }
 .igrid.c3 { grid-template-columns: repeat(3, 1fr); }
 /* contact page: reception and banquet numbers side by side */
 .contact-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.room-rate { margin: -4px 0 14px; font-size: 15px; color: var(--gold-ink); letter-spacing: .02em; }
+.room-rate b { font-size: 26px; font-weight: 600; margin-right: 4px; }
+.opts button small { display: block; font-size: 12px; opacity: .7; margin-top: 2px; }
 .contact-cards .icard p { overflow-wrap: anywhere; }
 .contact-cards .icard small { display: block; margin-top: 4px; font-size: .8rem; opacity: .75; }
 @media (max-width: 900px) { .contact-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .contact-cards .ic-mail { order: 1; } .contact-cards .ic-insta { order: 2; } }
