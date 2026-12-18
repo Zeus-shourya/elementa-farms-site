@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "src-photos" / "site"
 NEW = ROOT / "src-photos" / "insta"
 CLIENT = ROOT / "src-photos" / "client"   # real photos the client sent on 2026-12-11 (WhatsApp size)
+LISTING = ROOT / "src-photos" / "listing"  # client's camera photos + video stills, 2026-12-18 (from D:\elementa farms photos for listing)
+LISTING_VIDEOS = Path(r"D:\elementa farms photos for listing")  # the client's 4K clips (not copied: 6.8 GB)
 PROP = ROOT.parent / "elementa-farms-proposal" / "insta"
 HQ = PROP / "frames_hq"
 FR = PROP / "frames"
@@ -29,22 +31,31 @@ def hq(still):
 
 # name: (source, crop box or None, alt text)
 PHOTOS = {
-    # property renders from the old elementafarms.com (hall-gold, suite, sage-room, lounge, lounge-aerial removed 2026-12-14)
-    "reception": (SITE / "reception-desk-DU21ruVL.jpg", (0, 58, 1280, 800), "Reception and welcome lounge at Elementa Farms, Sonipat"),
-    "reception-lounge": (SITE / "reception-lounge-D-mfmyXp.jpg", (0, 58, 1280, 800), "Reception lounge with curved sofa and greenery"),
-    "staircase": (SITE / "reception-staircase-pgNAMn2z.jpg", (0, 50, 1280, 657), "Reception staircase and lounge"),
-    "hall-ivory": (SITE / "banquet-hall-white-D987HE0L.jpg", None, "Banquet Hall 2, ivory setting, for receptions and parties at Elementa Farms"),
-    # Instagram photos and reel stills
-    "night-terrace": (NEW / "p_openskies.webp", (0, 660, 1440, 1215), "Open-air dining terrace and arched facade of Elementa Farms at night"),
-    "terrace": (hq("r2_reception_03"), (0, 1040, 1080, 1920), "Evening dining on the terrace"),
-    "fountain": (hq("r4_tunnel_06"), (0, 640, 1080, 1920), "Lit fountains on the lawn at night, Elementa Farms"),
-    "garden": (FR / "r4_tunnel_07.jpg", (0, 900, 1080, 1920), "Garden path at night"),
-    "entrance": (FR / "r4_tunnel_01.jpg", (0, 560, 1080, 1920), "The illuminated entrance drive"),
-    "chandelier-hall": (hq("r6_banquet_02"), (0, 150, 1080, 1750), "Banquet hall with crystal chandelier at Elementa Farms"),
-    "food": (hq("r6_banquet_05"), (0, 420, 1080, 1500), "Fresh platters at the buffet"),
-    "dessert": (hq("r6_banquet_03"), (0, 520, 1080, 1560), "Dessert served in a gold stand"),
-    "event": (hq("r6_banquet_07"), (0, 380, 1080, 1640), "Guests celebrating in the banquet hall"),
-    "telephone": (hq("r9_phone_01"), (0, 700, 1080, 1920), "Vintage telephone at the reception"),
+    # client's camera photos and video stills for the listings (2026-12-18); every older non-room photo was removed that day
+    "portico": (LISTING / "IMG_2655.JPG", None, "The grand arched portico of the banquet block at Elementa Farms, Sonipat"),
+    "portico-view": (LISTING / "IMG_2656.JPG", None, "Looking through the arched portico to the rooftop block"),
+    "portico-lounge": (LISTING / "IMG_2657.JPG", None, "Lounge seating under the arched portico"),
+    "arch-windows": (LISTING / "IMG_2717.JPG", None, "Tall arched windows under a wooden ceiling"),
+    "hall": (LISTING / "IMG_2662.JPG", None, "Banquet hall with crystal chandeliers and tall drapes at Elementa Farms, Sonipat"),
+    "hall-2": (LISTING / "IMG_2661.JPG", None, "Banquet hall seating under crystal chandeliers"),
+    "hall-top": (LISTING / "frame-hall-top.jpg", None, "The banquet hall from the balcony, under a crystal chandelier"),
+    "hall-upper": (LISTING / "frame-hall-upper.jpg", None, "Banquet hall with an arched window, chandeliers and lounge seating"),
+    "chandelier": (LISTING / "frame-chandelier.jpg", None, "Crystal chandelier over the banquet hall balcony"),
+    "buffet": (LISTING / "IMG_2678.JPG", None, "Gold chafing dishes along the buffet counter"),
+    "buffet-2": (LISTING / "IMG_2676.JPG", None, "The buffet counter in the banquet hall"),
+    "lawn": (LISTING / "IMG_2651.JPG", None, "The lawn and its open pavilion at Elementa Farms"),
+    "lawn-2": (LISTING / "IMG_2648.JPG", None, "Lawn with lamp posts and the open pavilion"),
+    "club": (LISTING / "IMG_2694.JPG", None, "Welcome wall of the Hypnosis Club with a leopard mural"),
+    "rooftop": (LISTING / "IMG_2709.JPG", None, "Rooftop seating with wicker chairs under an open pergola"),
+    "rooftop-2": (LISTING / "frame-rooftop.jpg", None, "Rooftop seating with a view of the fields"),
+    "courtyard-top": (LISTING / "IMG_2713.JPG", None, "The landscaped courtyard from above, with red umbrellas and seating"),
+    "courtyard-wide": (LISTING / "IMG_2733.JPG", None, "Courtyard seating in front of the arched facade"),
+    "courtyard-dining": (LISTING / "IMG_2719.JPG", None, "Open-air tables among the courtyard gardens"),
+    "courtyard-seat": (LISTING / "IMG_2728.JPG", None, "Wicker chairs in the courtyard below the arched facade"),
+    "garden-walk": (LISTING / "IMG_2756.JPG", None, "Garden walk between the buildings"),
+    "garden-path": (LISTING / "IMG_2758.JPG", None, "Paved garden path with a painted mural"),
+    "sign": (LISTING / "IMG_2750.JPG", None, "The Elementa Farms sign at the entrance"),
+    "gate": (LISTING / "IMG_2752.JPG", (0, 900, 4000, 3900), "The Elementa Farms entrance gate on Murthal Road, Sonipat"),
     # real photos from the client (2026-12-11); room type not confirmed, so captions stay generic
     "room-1": (CLIENT / "room-bed-wide.jpg", None, "Guest room with a double bed and a glass balcony door at Elementa Farms, Sonipat"),
     "room-2": (CLIENT / "room-bed-angle.jpg", None, "Guest room with a velvet headboard and floral cushions"),
@@ -52,19 +63,13 @@ PHOTOS = {
     "room-tv": (CLIENT / "room-tv-desk.jpg", None, "Guest room with a wall TV, work desk, mini fridge and kettle"),
     "bath-shower": (CLIENT / "bath-shower.jpg", None, "Attached bathroom with a rain shower and a vessel basin"),
     "bath-vanity": (CLIENT / "bath-vanity-b.jpg", None, "Attached bathroom with a wooden vanity and a patterned tile wall"),
-    "courtyard": (CLIENT / "courtyard-day.jpg", None, "Garden courtyard between the room blocks at Elementa Farms"),
-    "garden-lamp": (CLIENT / "garden-lamp-path.jpg", None, "Lamp-lit garden path at night"),
     "jacuzzi": (CLIENT / "super-deluxe-jacuzzi.jpg", None, "Jacuzzi in the Super Deluxe Room at Elementa Farms, Sonipat"),  # client, 2026-12-14
-    # Instagram posts (shown as posts, text included)
-    "post-banquets": (PROP / "p1_banquets_hd.webp", None, "Instagram post: Banquets booking open for December, January, February"),
-    "post-reception": (PROP / "r2.jpg", None, "Instagram reel: the reception at Elementa Farms"),
-    "post-event": (PROP / "r6.jpg", None, "Instagram reel: a celebration in the banquet hall"),
 }
 
-REELS = {  # name: (reel file, start s, length s)
-    "reel-entrance": ("r4_tunnel.mp4", 2.0, 14.0),
-    "reel-banquet": ("r6_banquet.mp4", 2.0, 14.0),
-    "reel-interiors": ("r2_reception.mp4", 0.0, 14.0),
+REELS = {  # name: (clip in LISTING_VIDEOS, start s, length s); client's clips, 2026-12-18
+    "reel-gate": ("MVI_2748.MP4", 0.0, 10.0),
+    "reel-hall": ("MVI_2685.MP4", 0.5, 14.0),
+    "reel-courtyard": ("MVI_2716.MP4", 0.0, 13.5),
 }
 
 
@@ -85,8 +90,9 @@ def photos(only=None):
             im = im.crop(box)
         if "post-" not in name:
             im = im.filter(ImageFilter.UnsharpMask(radius=1.6, percent=45, threshold=2))
-        big = save(im, OUT / f"{name}.jpg", 1600)
-        save(im, OUT / f"{name}-m.jpg", 760, quality=80)
+        tall = im.height > im.width * 1.2
+        big = save(im, OUT / f"{name}.jpg", 1100 if tall else 1600)
+        save(im, OUT / f"{name}-m.jpg", 600 if tall else 760, quality=80)
         print(f"{name:16s} {big}")
     # logo: their official PNG
     logo = Image.open(SITE / "elementa-logo-CyfNdzVW.png").convert("RGBA")
@@ -95,7 +101,7 @@ def photos(only=None):
 
 
 def og_image():
-    base = Image.open(OUT / "chandelier-hall.jpg").convert("RGB")  # real photo; the renders were removed 2026-12-14
+    base = Image.open(OUT / "hall.jpg").convert("RGB")  # client photo, 2026-12-18
     base = ImageOps.fit(base, (1200, 630), Image.LANCZOS, centering=(0.5, 0.45))
     veil = Image.new("RGB", base.size, (255, 252, 247))
     mask = Image.linear_gradient("L").rotate(90).resize(base.size)        # light on the left
@@ -114,9 +120,9 @@ def reels():
     VID.mkdir(parents=True, exist_ok=True)
     for name, (f, ss, t) in REELS.items():
         out = VID / f"{name}.mp4"
-        subprocess.run([ff, "-v", "error", "-y", "-ss", str(ss), "-t", str(t), "-i", str(PROP / "reels" / f),
-                        "-vf", "scale=540:-2,fps=24", "-an", "-c:v", "libx264", "-profile:v", "main", "-preset", "slow",
-                        "-crf", "29", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], check=True)
+        subprocess.run([ff, "-v", "error", "-y", "-ss", str(ss), "-t", str(t), "-i", str(LISTING_VIDEOS / f),
+                        "-vf", "scale=720:-2,fps=25", "-an", "-c:v", "libx264", "-profile:v", "main", "-preset", "slow",
+                        "-crf", "28", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)], check=True)
         subprocess.run([ff, "-v", "error", "-y", "-ss", "1", "-i", str(out), "-frames:v", "1", "-q:v", "4",
                         str(VID / f"{name}.jpg")], check=True)
         print(f"{name}: {out.stat().st_size/1e6:.1f} MB")

@@ -19,7 +19,7 @@
   };
   const VALID = { stay: ['superdeluxe', 'deluxe', 'any'], dine: ['restaurant', 'pdr', 'club'], celebrate: ['hall1', 'hall2', 'lawn', 'rooftop', 'pdr', 'celebration', 'unsure'] };
   const DEF_VENUE = { stay: 'any', dine: 'restaurant', celebrate: 'unsure' };
-  const IMG = { stay: 'room-1', dine: 'food', celebrate: 'chandelier-hall', superdeluxe: 'room-1', deluxe: 'room-tv', hall2: 'hall-ivory', lawn: 'fountain', restaurant: 'terrace' };
+  const IMG = { stay: 'room-1', dine: 'courtyard-dining', celebrate: 'hall', superdeluxe: 'room-1', deluxe: 'room-tv', hall1: 'hall', hall2: 'hall-upper', lawn: 'lawn', restaurant: 'courtyard-dining', rooftop: 'rooftop', club: 'club' };
   const SLOTS = {
     day: ['12:30 PM', '1:30 PM', '2:30 PM', '4:00 PM', '6:00 PM', '7:00 PM', '8:00 PM', '9:00 PM', '10:00 PM'],
     club: ['8:00 PM', '9:00 PM', '10:00 PM', '11:00 PM'],
@@ -195,7 +195,7 @@
     const L = lines();
     $('[data-sum]', document).innerHTML = L.length ? L.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('') + (S.name ? `<div><dt>Name</dt><dd>${esc(S.name)}</dd></div>` : '') : '<div><dt>Booking</dt><dd>Choose an option</dd></div>';
     const img = document.querySelector('[data-side-img]');
-    const key = IMG[S.venue] || IMG[S.type] || 'reception';
+    const key = IMG[S.venue] || IMG[S.type] || 'portico';
     const src = img.src.replace(/[^/]+$/, `${key}-m.jpg`);
     if (img.src !== src) { img.classList.add('swap'); setTimeout(() => { img.src = src; img.classList.remove('swap'); }, 220); }
   }

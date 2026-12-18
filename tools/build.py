@@ -82,7 +82,7 @@ BUSINESS = {
     "email": "sales@elementafarms.com",
     "numberOfRooms": 12,  # client, 2026-12-11
     "logo": {"@type": "ImageObject", "url": SITE_URL + "img/elementa-logo.png", "width": 900, "height": 256},
-    "image": [SITE_URL + f"img/{n}.jpg" for n in ("og", "chandelier-hall", "room-1", "night-terrace", "reception", "hall-ivory", "bath-shower", "courtyard")],
+    "image": [SITE_URL + f"img/{n}.jpg" for n in ("og", "hall", "room-1", "courtyard-top", "portico", "hall-top", "jacuzzi", "gate", "rooftop", "club", "lawn")],
     "address": {"@type": "PostalAddress", "streetAddress": "Murthal Road, opposite ASR CNG Filling Station, Rajiv Gandhi Colony",
                 "addressLocality": "Sonipat", "addressRegion": "Haryana", "postalCode": "131001", "addressCountry": "IN"},
     # Coordinates of the Google Maps place itself (read off its Maps page 2026-12-08), not a guess
@@ -121,13 +121,13 @@ EXTRA = {
     "celebrations": [
         {"@type": "EventVenue", "@id": SITE_URL + "celebrations/#hall-1", "name": "Banquet Hall 1 (Gold), Elementa Farms",
          "description": "Ornate walls, sweeping drapes and crystal chandeliers: a grand, gold-toned hall for weddings, receptions and big family occasions.",
-         "image": SITE_URL + "img/chandelier-hall.jpg", "telephone": "+91-9138740108", "containedInPlace": {"@id": BIZ}},
+         "image": SITE_URL + "img/hall.jpg", "telephone": "+91-9138740108", "containedInPlace": {"@id": BIZ}},
         {"@type": "EventVenue", "@id": SITE_URL + "celebrations/#hall-2", "name": "Banquet Hall 2 (Ivory), Elementa Farms",
          "description": "Soaring ivory drapes and soft light for receptions, engagements, birthdays and corporate evenings.",
-         "image": SITE_URL + "img/hall-ivory.jpg", "telephone": "+91-9138740108", "containedInPlace": {"@id": BIZ}},
+         "image": SITE_URL + "img/hall-upper.jpg", "telephone": "+91-9138740108", "containedInPlace": {"@id": BIZ}},
         {"@type": "EventVenue", "@id": SITE_URL + "celebrations/#lawn", "name": "Lawn, Elementa Farms",
          "description": "Lit fountains and garden paths for mehndi, sangeet, cocktail evenings and parties.",
-         "image": SITE_URL + "img/fountain.jpg", "telephone": "+91-9138740108", "containedInPlace": {"@id": BIZ}},
+         "image": SITE_URL + "img/lawn.jpg", "telephone": "+91-9138740108", "containedInPlace": {"@id": BIZ}},
     ],
 }
 
