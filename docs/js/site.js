@@ -180,6 +180,16 @@
     vids.forEach(v => vio.observe(v));
   }
 
+  /* ---------- Instagram reels: one at a time with sound ---------- */
+  $$('.ig-sound').forEach(b => b.addEventListener('click', () => {
+    const v = b.parentElement.querySelector('video'), on = !b.classList.contains('on');
+    $$('.ig-sound').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); x.setAttribute('aria-label', 'Turn sound on'); x.parentElement.querySelector('video').muted = true; });
+    if (!on) return;
+    b.classList.add('on'); b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', 'Turn sound off');
+    if (!v.src) v.src = v.dataset.src;
+    v.muted = false; v.play().catch(() => {});
+  }));
+
   /* ---------- lazy map ---------- */
   $$('iframe[data-src]').forEach(f => {
     const o = new IntersectionObserver(es => { if (es[0].isIntersecting) { f.src = f.dataset.src; o.disconnect(); } }, { rootMargin: '300px' });
