@@ -138,7 +138,7 @@ FACTS = {
     "hall2": None,       # (seated, floating)
     "lawn": None,        # guests
     "plate": None,       # (veg_from, nonveg_from) rupees per plate
-    "rooms": (4999, 3999),  # (super_deluxe_from, deluxe_from) rupees per night; user, 2026-12-17
+    "rooms": (5499, 3999),  # (super_deluxe_from, deluxe_from) rupees per night; Super Deluxe 5,499 (user, 2026-12-20)
     "stay_times": None,  # ("12:00", "11:00") check-in, check-out
     "restaurant": None,  # ("12:00", "23:30") opens, closes, every day
     "club": None,        # ("20:00", "01:00")
